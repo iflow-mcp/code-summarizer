@@ -4,6 +4,7 @@ import { getConfig, updateConfig, validateApiKey } from '../config/config.js';
 import express from 'express';
 import cors from 'cors';
 import { SSEServerTransport } from '@modelcontextprotocol/sdk/server/sse.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 
 // Import our tools, resources, etc.
@@ -336,6 +337,46 @@ export function createMcpServer(): McpServer {
   );
   
   return server;
+}
+
+/**
+ * Start the MCP server with stdio transport
+ */
+export async function startStdioServer(): Promise<void> {
+  try {
+    // Create a simple MCP server for stdio
+    const server = new McpServer({
+      name: 'Code Summarizer',
+      version: '1.0.0'
+    });
+    
+    // Add a simple tool for testing
+    server.tool(
+      'test_tool',
+      {
+        message: z.string().describe('Test message')
+      },
+      async (args) => {
+        return {
+          content: [{
+            type: 'text',
+            text: `Test response: ${args.message}`
+          }]
+        };
+      }
+    );
+    
+    // Create stdio transport
+    const transport = new StdioServerTransport();
+    
+    // Connect server to transport
+    await server.connect(transport);
+    
+    console.error('MCP server started with stdio transport');
+  } catch (error) {
+    console.error('Failed to start MCP server:', error);
+    process.exit(1);
+  }
 }
 
 /**

@@ -18,7 +18,7 @@ import {
 import { SummaryOptions, MAX_FILE_SIZE_BYTES, DEFAULT_BATCH_SIZE } from './src/summarizer/types.js';
 
 // Import MCP server
-import { startServer } from './src/mcp/server.js';
+import { startServer, startStdioServer } from './src/mcp/server.js';
 
 // Import configuration
 import { 
@@ -140,6 +140,13 @@ async function main() {
       .action(async () => {
         await startServer();
       });
+      
+    // Check if we should start stdio server (when no arguments provided and stdin is available)
+    if (process.argv.length === 2) {
+      console.error('Starting stdio server...');
+      await startStdioServer();
+      return;
+    }
       
     // Configuration commands
     const configCommand = program

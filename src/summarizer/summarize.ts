@@ -73,7 +73,7 @@ export async function getSingleFileSummary(
     
     // Call summarizeFile to get the summary
     const result = await import('./files.js').then(m => 
-      m.summarizeFile(filePath, rootDir, llm, undefined, adjustedOptions)
+      m.summarizeFile(filePath, rootDir, llm, undefined, adjustedOptions as SummaryOptions)
     );
     return result.summary;
   } catch (error) {

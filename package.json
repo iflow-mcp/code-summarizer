@@ -1,5 +1,5 @@
 {
-  "name": "code-summarizer",
+  "name": "@iflow-mcp/code-summarizer",
   "version": "1.0.0",
   "description": "Command-line tool to summarize code files using Gemini Flash 2.0",
   "main": "dist/index.js",

@@ -109,9 +109,9 @@ export async function summarizeFile(
     };
   } catch (error) {
     // Extract meaningful information from the error
-    const errorMessage = error instanceof Error ? error.message : String(error);
+    const errorMessage = (error as Error).message || String(error);
     const errorStack = error instanceof Error ? error.stack : undefined;
-    const errorType = error.constructor.name;
+    const errorType = (error as Error).constructor.name;
     
     console.error(`[ERROR] Failed to summarize ${path.basename(filePath)}:`);
     console.error(`  Type: ${errorType}`);

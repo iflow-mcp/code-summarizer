@@ -19,11 +19,11 @@ vi.mock('@google/generative-ai', () => ({
 
 // Mock fs operations
 vi.mock('fs', async () => {
-  const actual = await vi.importActual('fs');
+  const actual = await vi.importActual('fs') as any;
   return {
     ...actual,
     promises: {
-      ...actual.promises,
+      ...(actual as any).promises,
       readFile: vi.fn(),
       stat: vi.fn(),
     },

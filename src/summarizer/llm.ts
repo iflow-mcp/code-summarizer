@@ -168,28 +168,28 @@ ${code}`;
       }, this.retryOptions);
     } catch (error) {
       // Extract API-specific error information if available
-      const errorDetails = error.response?.data || {};
-      const statusCode = error.response?.status;
+      const errorDetails = (error as any).response?.data || {};
+      const statusCode = (error as any).response?.status;
       
       console.error(`[${requestId}] Error summarizing with Gemini:`);
-      console.error(`  Message: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(`  Message: ${(error as Error).message || String(error)}`);
       
       if (statusCode) {
         console.error(`  Status: ${statusCode}`);
       }
       
-      if (error.response) {
+      if ((error as any).response) {
         console.error(`  Response: ${JSON.stringify(errorDetails)}`);
       }
       
       // Determine if this is a token limit error
-      const isTokenLimitError = (error instanceof Error && 
-        (error.message.includes('exceeds maximum') || 
-         error.message.includes('too large') ||
-         error.message.includes('token limit')));
+      const isTokenLimitError = ((error as Error).message && 
+        ((error as Error).message.includes('exceeds maximum') || 
+         (error as Error).message.includes('too large') ||
+         (error as Error).message.includes('token limit')));
       
       throw new LLMError(
-        `Failed to generate summary: ${error instanceof Error ? error.message : String(error)}`,
+        `Failed to generate summary: ${(error as Error).message || String(error)}`,
         { 
           isRetryable: !isTokenLimitError, // Don't retry token limit errors
           context: { language, requestId, isTokenLimitError } 
